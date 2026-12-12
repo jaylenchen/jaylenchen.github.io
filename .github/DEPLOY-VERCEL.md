@@ -785,7 +785,7 @@ graph TB
 
 #### DNS 配置原理详解
 
-**为什么 Cloudflare DNS 要指向 `vercel.cdn.yt-blog.top`？**
+**为什么 Cloudflare DNS 要指向 `vercel.cdn.fgx0.cn`？**
 
 ```mermaid
 flowchart TB
@@ -794,7 +794,7 @@ flowchart TB
     end
     
     subgraph CF_DNS["🌐 Cloudflare DNS 配置"]
-        CF_Record["DNS 记录配置<br/>@ CNAME → vercel.cdn.yt-blog.top<br/>www CNAME → vercel.cdn.yt-blog.top<br/>代理: 橙色云朵 ✅"]
+        CF_Record["DNS 记录配置<br/>@ CNAME → vercel.cdn.fgx0.cn<br/>www CNAME → vercel.cdn.fgx0.cn<br/>代理: 橙色云朵 ✅"]
     end
     
     subgraph DNS_Query["DNS 查询过程"]
@@ -810,7 +810,7 @@ flowchart TB
     end
     
     subgraph Backend["后端服务器"]
-        VercelCDN[vercel.cdn.yt-blog.top<br/>这是 Vercel 的 CDN 域名]
+        VercelCDN[vercel.cdn.fgx0.cn<br/>这是 Vercel 的 CDN 域名]
         VercelServer[Vercel 服务器<br/>实际存储内容的服务器]
     end
     
@@ -842,17 +842,17 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    subgraph Why["为什么要指向 vercel.cdn.yt-blog.top?"]
+    subgraph Why["为什么要指向 vercel.cdn.fgx0.cn?"]
         A1[jaylenchen.com<br/>你的域名] 
-        A2["Cloudflare DNS<br/>@ CNAME → vercel.cdn.yt-blog.top"]
-        A3[vercel.cdn.yt-blog.top<br/>Vercel 的 CDN 域名]
+        A2["Cloudflare DNS<br/>@ CNAME → vercel.cdn.fgx0.cn"]
+        A3[vercel.cdn.fgx0.cn<br/>Vercel 的 CDN 域名]
         A4[Vercel 服务器<br/>实际内容在这里]
         
         A1 -->|DNS 解析| A2
         A2 -->|指向| A3
         A3 -->|最终指向| A4
         
-        Note1["原因: vercel.cdn.yt-blog.top<br/>是 Vercel 提供给你的<br/>CDN 域名, 它知道<br/>内容在哪里"]
+        Note1["原因: vercel.cdn.fgx0.cn<br/>是 Vercel 提供给你的<br/>CDN 域名, 它知道<br/>内容在哪里"]
     end
     
     subgraph Flow["完整流程"]
@@ -860,7 +860,7 @@ flowchart LR
         B2[Cloudflare DNS<br/>查询配置]
         B3["返回 Cloudflare IP<br/>如果开启代理"]
         B4[Cloudflare CDN<br/>边缘节点]
-        B5["回源到<br/>vercel.cdn.yt-blog.top"]
+        B5["回源到<br/>vercel.cdn.fgx0.cn"]
         B6[获取内容]
         
         B1 --> B2
